@@ -480,7 +480,7 @@ export function Mesa({ codigo }: { codigo: string }) {
           {entrega && (
             <Tarjeta>
               <Texto>{t("Reparto por jugador")}</Texto>
-              {entrega.reparto.map((d) => (
+              {entrega.reparto.filter((d) => d.porJugador > 0 || d.reserva > 0).map((d) => (
                 <Texto key={d.valor}>
                   {t("{n} fichas de {valor}", {
                     n: formatoNumero(d.porJugador, preferencias.idioma),

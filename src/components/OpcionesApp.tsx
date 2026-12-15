@@ -40,8 +40,8 @@ export default function OpcionesApp({ enTabs = false }: { enTabs?: boolean }) {
         </Pressable>;
       })}</View>}
     <FilaOpcion titulo={t("Sonidos y ambiente")} onPress={() => router.push("/sonidos")}/>
-    <FilaOpcion titulo={t("Modo principiante")} control={<Switch accessibilityLabel={t("Modo principiante")} value={preferencias.principiante} onValueChange={principiante => cambiar({ principiante })} trackColor={{ false: tema.bordeControl, true: tema.acento }} thumbColor={tema.texto}/>}/>
-    <FilaOpcion titulo={t("Vibraciones de momentos importantes")} control={<Switch accessibilityLabel={t("Vibraciones de momentos importantes")} value={preferencias.hapticos} onValueChange={hapticos => cambiar({ hapticos })} trackColor={{ false: tema.bordeControl, true: tema.acento }} thumbColor={tema.texto}/>}/>
+    <FilaOpcion titulo={t("Modo principiante")} control={<Switch accessibilityLabel={t("Modo principiante")} value={preferencias.principiante} onValueChange={principiante => cambiar({ principiante })} trackColor={{ false: tema.borde, true: tema.acento }} thumbColor={preferencias.principiante ? tema.texto : tema.textoSecundario}/>}/>
+    <FilaOpcion titulo={t("Vibraciones de momentos importantes")} control={<Switch accessibilityLabel={t("Vibraciones de momentos importantes")} value={preferencias.hapticos} onValueChange={hapticos => cambiar({ hapticos })} trackColor={{ false: tema.borde, true: tema.acento }} thumbColor={preferencias.hapticos ? tema.texto : tema.textoSecundario}/>}/>
     </Superficie>{etiqueta(t("Aprender"))}<Superficie variante="suave" style={{ padding: 4, gap: 0 }}>
     <FilaOpcion titulo={t("Aprender poker")} onPress={() => router.push("/instrucciones")}/>
     <FilaOpcion titulo={t("Guía rápida")} onPress={() => router.push("/tutorial")}/>
