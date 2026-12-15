@@ -127,8 +127,8 @@ export default function Configurar() {
               </View>
               <Switch
                 accessibilityLabel={t("Música de ambiente")}
-                trackColor={{ false: tema.bordeControl, true: tema.acento }}
-                thumbColor={tema.texto}
+                trackColor={{ false: tema.borde, true: tema.acento }}
+                thumbColor={sala.configuracion.musica ? tema.texto : tema.textoSecundario}
                 value={!!sala.configuracion.musica}
                 disabled={accion.ocupado}
                 onValueChange={(valor) =>

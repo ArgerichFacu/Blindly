@@ -11,9 +11,11 @@ import {
 } from "../components/Controles";
 import { CartaPoker } from "../components/CartaPoker";
 import { usePreferencias } from "../lib/Preferencias";
+import { useTema } from "../lib/TemaContext";
 export default function Instrucciones() {
   const { t, preferencias, cambiar } = usePreferencias(),
-    router = useRouter();
+    router = useRouter(),
+    { tema } = useTema();
   return (
     <Pantalla
       titulo={t("Aprender poker")}
@@ -193,6 +195,8 @@ export default function Instrucciones() {
             accessibilityLabel={t("Modo principiante")}
             value={preferencias.principiante}
             onValueChange={(principiante) => cambiar({ principiante })}
+            trackColor={{ false: tema.borde, true: tema.acento }}
+            thumbColor={preferencias.principiante ? tema.texto : tema.textoSecundario}
           />
         </View>
         <Texto suave>

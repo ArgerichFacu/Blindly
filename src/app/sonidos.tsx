@@ -56,6 +56,8 @@ export default function Sonidos() {
             accessibilityLabel={t("Silenciar todo")}
             value={p.silencio}
             onValueChange={(silencio) => cambiar({ silencio })}
+            trackColor={{ false: tema.borde, true: tema.acento }}
+            thumbColor={p.silencio ? tema.texto : tema.textoSecundario}
           />
         </View>
         <Texto suave>
@@ -109,6 +111,8 @@ export default function Sonidos() {
               accessibilityLabel={t(categoria.nombre)}
               value={categoria.activo}
               onValueChange={categoria.accion}
+              trackColor={{ false: tema.borde, true: tema.acento }}
+              thumbColor={categoria.activo ? tema.texto : tema.textoSecundario}
             />
           </View>
           <VolumenAudio key={categoria.volumen} canal={t(categoria.nombre)} valor={p[categoria.volumen]} atenuado={p.silencio || !categoria.activo} guardar={valor => cambiar({ [categoria.volumen]: valor })} />
@@ -152,6 +156,8 @@ export default function Sonidos() {
                     accessibilityLabel={`${t("Mostrar sonido")}: ${t(sonido.nombre)}`}
                     value={p.botoneraVisibles.includes(id)}
                     onValueChange={() => alternarLista("botoneraVisibles", id)}
+                    trackColor={{ false: tema.borde, true: tema.acento }}
+                    thumbColor={p.botoneraVisibles.includes(id) ? tema.texto : tema.textoSecundario}
                   />}
                 </View>
                 {capacidadesPlus(plus).premium && <Boton
