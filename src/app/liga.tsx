@@ -33,6 +33,7 @@ import { TituloPersonalizado } from "../components/TituloPersonalizado";
 import { ProximaFechaClub } from "../components/ProximaFechaClub";
 import { RivalidadesClub } from "../components/RivalidadesClub";
 import { FeedClub } from "../components/FeedClub";
+import { RachaClubSeccion } from "../components/Logros";
 import { PreferenciasAvisosClub } from "../components/PreferenciasAvisosClub";
 import { seccionClub, type SeccionClub } from "../lib/destinoAviso";
 import { IdentidadClub } from "../components/IdentidadClub";
@@ -271,7 +272,11 @@ function ContenidoLiga() {
             <ProximaFechaClub liga={datos.liga.id} fecha={datos.proxima_fecha} administrar={datos.liga.puede_administrar} activa={datos.liga.estado === "activa"} alCambiar={actualizarRanking} />
           </Seccion>
 
-          </View><View onLayout={e => { posiciones.current.rivalidades=e.nativeEvent.layout.y; }}><Seccion titulo={t("Rivalidades")} inicial>
+          </View><Seccion titulo={t("Racha")} inicial>
+            <RachaClubSeccion racha={datos.racha} />
+          </Seccion>
+
+          <View onLayout={e => { posiciones.current.rivalidades=e.nativeEvent.layout.y; }}><Seccion titulo={t("Rivalidades")} inicial>
             <RivalidadesClub datos={datos.rivalidades} pique={datos.preferencias_avisos?.pique === true} />
           </Seccion>
 

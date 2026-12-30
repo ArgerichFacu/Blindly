@@ -37,6 +37,9 @@ const accion=async(sala,tipo,datos={},req=`push-test-${++solicitud}`)=>(await q(
  assert.equal((await q('select recap_partida($1) v',[salas[1]]))[0].v.nuevo_mvp,null,'Empate estable no inventa cambio MVP');
  assert.equal((await q('select recap_partida($1) v',[salas[2]]))[0].v.nuevo_mvp.user_id,uid(2));
  assert.equal(new Set(recap1.resultados.map(r=>r.user_id)).size,2,'Identidad estable para resultados');
+ assert.deepEqual(recap1.logros_nuevos.map(l=>l.id),['primera_mesa'],'Logro real al cerrar vía accion_mesa; de a dos no hay victoria');
+ assert.deepEqual((await q('select recap_partida($1) v',[salas[1]]))[0].v.logros_nuevos,[],'Un logro se gana una sola vez');
+ assert.deepEqual([recap1.racha.liga_id,recap1.racha.club.actual,recap1.racha.mia.actual,recap1.racha.club.jugada_esta_semana],[club,1,1,true],'Racha del club en el recap');
  await como(3);await assert.rejects(q('select recap_partida($1)',[salas[0]]),/RECAP_NO_DISPONIBLE/);
  await db.exec('reset role');
  const secret=(await q('select secreto from private.config_push'))[0].secreto;

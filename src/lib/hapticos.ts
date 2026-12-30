@@ -1,5 +1,5 @@
 import { AppState, Platform } from "react-native";
-type Momento = "allin" | "turno" | "club" | "mvp" | "titulo" | "campeon" | "fecha";
+type Momento = "allin" | "turno" | "club" | "mvp" | "titulo" | "campeon" | "fecha" | "logro";
 const vistos = new Set<string>();
 export async function vibrarToque(habilitado: boolean) {
   if (!habilitado || Platform.OS === "web" || AppState.currentState !== "active") return;

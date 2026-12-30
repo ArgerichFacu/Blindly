@@ -10,6 +10,7 @@ function cargar(os='android') {const m={};vm.runInNewContext(ts.transpileModule(
  await Promise.all([h.vibrarMomento('allin',true,'turno1'),h.vibrarMomento('allin',true,'turno1')]);assert.deepEqual(llamadas,[['android','heavy']]);
  await h.vibrarMomento('fecha',true,'fecha1');assert.deepEqual(llamadas.at(-1),['android','success']);
  await cargar('ios').vibrarMomento('campeon',true,'season1');assert.deepEqual(llamadas.at(-1),['ios','success']);
+ await h.vibrarMomento('logro',true,'logro:sala1');await h.vibrarMomento('logro',true,'logro:sala1');assert.deepEqual(llamadas.slice(-2),[['ios','success'],['android','success']],'Logro: festejo único por partida');llamadas.pop();
  await h.vibrarMomento('turno',true,'turnoA');await h.vibrarMomento('turno',true,'turnoA');assert.deepEqual(llamadas.at(-1),['android','click']);await cargar('ios').vibrarMomento('turno',true,'turnoB');assert.deepEqual(llamadas.at(-1),['ios','medium']);llamadas.splice(-2);
  falla=true;await h.vibrarMomento('mvp',true,'mvp1');assert.equal(llamadas.length,4,'Fallo nativo no rompe acción');
  falla=false;llamadas=[];await h.vibrarToque(false);estado='background';await h.vibrarToque(true);estado='active';await cargar('web').vibrarToque(true);assert.equal(llamadas.length,0);await h.vibrarToque(true);await cargar('ios').vibrarToque(true);assert.deepEqual(llamadas,[['android','tap'],['ios','light']]);

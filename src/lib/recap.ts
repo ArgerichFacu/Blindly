@@ -1,5 +1,6 @@
 import { asegurarSesion } from "./sesion";
 import { supabase } from "./supabase";
+import type { LogroId, RachaClub } from "./logros";
 
 export type Recap = {
   sala_id: string;
@@ -15,6 +16,8 @@ export type Recap = {
   }[];
   liga: { nombre: string; temporada: string } | null;
   nuevo_mvp?: { nombre: string; user_id: string } | null;
+  logros_nuevos?: { id: LogroId; liga_id: string | null }[];
+  racha?: (RachaClub & { liga_id: string; nombre: string }) | null;
 };
 
 export function ganadoresRecap(recap: Recap) {
