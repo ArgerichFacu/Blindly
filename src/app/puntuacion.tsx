@@ -14,6 +14,7 @@ import { usePreferencias } from "../lib/Preferencias";
 import { useTema } from "../lib/TemaContext";
 import { ProtegerCuenta } from "../components/ProtegerCuenta";
 import { formatoNumero } from "../lib/numeros";
+import { LogrosJugador } from "../components/Logros";
 export default function MiPuntuacion() {
   const router = useRouter();
   const { t, mensajeError, preferencias } = usePreferencias(),
@@ -103,6 +104,9 @@ export default function MiPuntuacion() {
               )}
             </Texto>
           </Tarjeta>
+          <Seccion titulo={t("Logros")} inicial>
+            <LogrosJugador />
+          </Seccion>
           {!!datos.estadisticas && (
             <Seccion titulo={t("Métricas Plus")} inicial>
               <Tarjeta>

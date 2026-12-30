@@ -1,5 +1,5 @@
 import { capacidadesPlus } from "../lib/capacidadesPlus";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform, Share, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { captureRef } from "react-native-view-shot";
@@ -9,11 +9,16 @@ import { TarjetaRecap } from "../components/TarjetaRecap";
 import { usePreferencias } from "../lib/Preferencias";
 import { usePlus } from "../lib/PlusContext";
 import { duracionLegible, ganadoresRecap, obtenerRecap, type Recap } from "../lib/recap";
+import { LineaRacha, LogrosNuevos } from "../components/Logros";
+import { vibrarMomento } from "../lib/hapticos";
+
+// Sólo se festeja una partida recién terminada, no un recap viejo abierto desde el historial.
+const FESTEJO_MS = 12 * 60 * 60 * 1000;
 
 export default function RecapPartida() {
   const { sala } = useLocalSearchParams<{ sala: string }>();
   const router = useRouter();
-  const { t, mensajeError } = usePreferencias();
+  const { t, mensajeError, preferencias } = usePreferencias();
   const plus = usePlus();
   const tarjeta = useRef<View>(null);
   const enviando = useRef(false);
@@ -27,6 +32,12 @@ export default function RecapPartida() {
       .catch((e) => { if (viva) setError(e); });
     return () => { viva = false; };
   }, [sala]));
+  const logrosNuevos = recap?.logros_nuevos ?? [];
+  const finalizada = recap?.finalizada_en, cantidadLogros = logrosNuevos.length;
+  useEffect(() => {
+    const recien = !!finalizada && Date.now() - Date.parse(finalizada) < FESTEJO_MS;
+    if (recien && cantidadLogros && sala) void vibrarMomento("logro", preferencias.hapticos, `logro:${sala}`);
+  }, [finalizada, cantidadLogros, sala, preferencias.hapticos]);
 
   async function compartir() {
     if (!recap || enviando.current || plus.cargando) return;
@@ -71,7 +82,9 @@ export default function RecapPartida() {
             {recap.resultados.filter((r) => r.soy_yo).map((r) => (
               <Texto key={r.user_id ?? r.nombre}>{t("Tu resultado: puesto {p} · +{n} puntos", { p: r.puesto, n: r.puntos })}</Texto>
             ))}
+            <LineaRacha racha={recap.racha?.club} />
           </Tarjeta>
+          <LogrosNuevos ids={logrosNuevos} />
           <Boton titulo={t(compartiendo ? "Preparando imagen…" : "Compartir resultado")} disabled={compartiendo || plus.cargando} onPress={() => void compartir()} />
           {!capacidadesPlus(plus).premium && <Texto suave style={{ textAlign: "center" }}>{t("La tarjeta para compartir es una función de Blindly Plus.")}</Texto>}
         </>

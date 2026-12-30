@@ -6,6 +6,8 @@ import type { Recap } from "../lib/recap";
 import { duracionLegible } from "../lib/recap";
 import { usePreferencias } from "../lib/Preferencias";
 import { useTema } from "../lib/TemaContext";
+import { ordenarLogros } from "../lib/logros";
+import { textoLogro } from "./Logros";
 
 const medalla = (puesto: number) => `${puesto}°`;
 
@@ -55,6 +57,7 @@ export const TarjetaRecap = forwardRef<View, ViewProps & { recap: Recap }>(
               <Texto suave>{recap.liga.temporada}</Texto>
             </View>
           )}
+          {!!recap.logros_nuevos?.length && <View style={{ padding: 14, borderRadius: 12, borderColor: tema.acento, borderWidth: 1 }}><Texto style={{ color: tema.acento, fontWeight: "800" }}>{t("Mi logro de la noche")}</Texto><Texto numberOfLines={2}>{ordenarLogros(recap.logros_nuevos).map(l => textoLogro(l.id, t).nombre).join(" · ")}</Texto></View>}
           {!!recap.nuevo_mvp && <View style={{ padding: 14, borderRadius: 12, borderColor: tema.acento, borderWidth: 1 }}><Texto style={{ color: tema.acento, fontWeight: "800" }}>{t("Nuevo MVP")}</Texto><Texto numberOfLines={2}>{recap.nuevo_mvp.nombre}</Texto></View>}
         </View>
         <Texto suave style={{ textAlign: "center" }}>{t("Jugado con Blindly")}</Texto>

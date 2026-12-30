@@ -1,3 +1,4 @@
+import type { RachaClub } from "./logros";
 import { asegurarSesion } from "./sesion";
 import { identidadUsuario } from "./identidad";
 import { supabase } from "./supabase";
@@ -59,6 +60,7 @@ export type MiembroLiga = {
 };
 
 export type DetalleLiga = {
+  racha?: RachaClub;
   preferencias_avisos?: PreferenciasAvisos;
   feed?: EventoClub[];
   rivalidades?: { rivales: RivalLiga[]; nemesis: RivalLiga | null };
