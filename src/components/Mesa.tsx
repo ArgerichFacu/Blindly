@@ -90,6 +90,20 @@ export function Mesa({ codigo }: { codigo: string }) {
       void deactivateKeepAwake("mesa-blindly");
     };
   }, [corriendo, enfocada]);
+  // Aviso táctil cuando el turno pasa a este celular (sólo fichas virtuales,
+  // donde el jugador actúa desde su teléfono). Una vez por turno.
+  const miJugadorId = jugadores.find((j) => esMiJugador(j, usuario))?.id;
+  const claveTurno =
+    corriendo &&
+    enfocada &&
+    sala?.configuracion.fichas?.tipo === "virtuales" &&
+    !!miJugadorId &&
+    sala.turno_id === miJugadorId
+      ? `turno:${sala.id}:${sala.mano}:${sala.calle}:${sala.revision}`
+      : null;
+  useEffect(() => {
+    if (claveTurno) void vibrarMomento("turno", preferencias.hapticos, claveTurno);
+  }, [claveTurno, preferencias.hapticos]);
   const transcurrido = sala
     ? sala.acumulado_ms +
       (sala.inicio_en
