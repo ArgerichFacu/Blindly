@@ -9,6 +9,9 @@ import { elegirLigaHome } from "./seleccionLiga";
 import { useLigaEnVivo } from "./useLigaEnVivo";
 export const claveUltimaLiga = (usuario: string) => `blindly.ultima-liga.v1:${usuario}`;
 export function useClubes(soloHome = false) {
+    // React Compiler descarta `void revision` y congela la carga: sin esta directiva,
+    // ni el aviso de sesión ni `recargar` vuelven a pedir los clubes.
+    "use no memo";
     const [datos, setDatos] = useState<{
         usuario: string;
         protegida: boolean;
